@@ -1,0 +1,16 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Archives and build leftovers
+*.zip
+*.rar
+node_modules/
+
+# Local secrets – never commit real credentials
+api/config.local.php
+.env
+*.env

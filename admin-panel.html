@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="assets/img/logo-icon-color.png?v=158">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel — Energy Support</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#09161A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=158">
+</head>
+<body class="admin-body" data-page="admin">
+
+<!-- ===== LOADING (shown briefly while the session is checked) ===== -->
+<div class="admin-loading" id="adminLoading"><div class="admin-spinner"></div></div>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="admin-login" id="adminLogin" style="display:none;">
+  <div class="admin-login-card">
+    <span class="logo-mark" style="display:block; width:50px; height:50px;"><img src="assets/img/logo-icon-white.png?v=158" alt="Energy Support" style="width:100%;height:100%;object-fit:contain;"></span>
+    <h2>Admin Panel</h2>
+    <p class="sub">Energy Support — internal use only</p>
+    <form id="adminLoginForm">
+      <label>Username</label>
+      <input type="text" id="adminUser" placeholder="Enter admin username" required autofocus>
+      <label style="margin-top:14px;">Password</label>
+      <input type="password" id="adminPass" placeholder="Enter admin password" required>
+      <p class="admin-error" id="adminError">Incorrect password. Please try again.</p>
+      <button type="submit" class="submit-btn" style="width:100%; justify-content:center; display:flex; margin-top:20px;">Log In</button>
+    </form>
+    <p style="text-align:center; margin-top:22px;"><a href="index.html" style="font-size:12.5px; color:var(--gray-500);">← Back to website</a></p>
+  </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <div class="admin-topbar">
+    <div class="wrap">
+      <div class="logo">
+        <span class="logo-mark" style="width:32px; height:32px;"><img src="assets/img/logo-icon-white.png?v=158" alt="Energy Support" style="width:100%;height:100%;object-fit:contain;"></span>
+        <span class="logo-text" style="font-size:14px;">ENERGY SUPPORT<span style="font-size:9px;">ADMIN PANEL</span></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:16px;">
+        <span class="adm-user">Signed in as Administrator</span>
+        <button class="admin-logout" id="adminLogout">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-main">
+    <h1 class="admin-h1">Messages</h1>
+    <p class="admin-sub">Overview of contact form submissions.</p>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+        </div>
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">Total Messages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div>
+          <span class="stat-badge">Unread</span>
+        </div>
+        <div class="stat-num" id="statNew">0</div>
+        <div class="stat-label">New Messages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        </div>
+        <div class="stat-num" id="statLast" style="font-size:19px;">—</div>
+        <div class="stat-label">Last Message Received</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Contact Messages</h3>
+        <div class="panel-tools">
+          <input type="text" id="msgSearch" placeholder="Search messages...">
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="new">New only</option>
+            <option value="read">Read only</option>
+          </select>
+          <button class="btn-sm danger" id="clearAllBtn">Clear All</button>
+        </div>
+      </div>
+      <table id="msgTable">
+        <thead>
+          <tr>
+            <th>Contact</th>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Message</th>
+            <th>Received</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="msgTableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        <p>No messages yet. Submissions from the Contact page will appear here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOATING GLASS NAV ===== -->
+<nav class="glass-nav" id="glassNav" style="display:none;">
+  <a href="admin-panel.html" class="glass-nav-item active">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+    <span>Messages</span>
+  </a>
+  <a href="admin-panel-analytics.html" class="glass-nav-item">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+    <span>Analytics</span>
+  </a>
+</nav>
+
+<!-- ===== MESSAGE MODAL ===== -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Message Details</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-field"><label>Name</label><div id="modalName"></div></div>
+    <div class="modal-field"><label>Company</label><div id="modalCompany"></div></div>
+    <div class="modal-field"><label>Email</label><div id="modalEmail"></div></div>
+    <div class="modal-field"><label>Role</label><div id="modalRole"></div></div>
+    <div class="modal-field"><label>Received</label><div id="modalDate"></div></div>
+    <div class="modal-field"><label>Message</label><div class="msg-box" id="modalMessage"></div></div>
+  </div>
+</div>
+
+<script src="js/admin.js?v=158"></script>
+</body>
+</html>

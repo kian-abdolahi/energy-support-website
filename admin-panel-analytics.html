@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="assets/img/logo-icon-color.png?v=158">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Analytics — Energy Support</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#09161A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=158">
+<script src="js/chart.umd.js"></script>
+</head>
+<body class="admin-body" data-page="admin">
+
+<!-- ===== LOADING (shown briefly while the session is checked) ===== -->
+<div class="admin-loading" id="adminLoading"><div class="admin-spinner"></div></div>
+
+<!-- ===== ADMIN DASHBOARD (analytics view) ===== -->
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <div class="admin-topbar">
+    <div class="wrap">
+      <div class="logo">
+        <span class="logo-mark" style="width:32px; height:32px;"><img src="assets/img/logo-icon-white.png?v=158" alt="Energy Support" style="width:100%;height:100%;object-fit:contain;"></span>
+        <span class="logo-text" style="font-size:14px;">ENERGY SUPPORT<span style="font-size:9px;">ADMIN PANEL</span></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:16px;">
+        <span class="adm-user">Signed in as Administrator</span>
+        <button class="admin-logout" id="adminLogout">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-main">
+    <h1 class="admin-h1">Analytics</h1>
+    <p class="admin-sub">Site traffic and page-level activity.</p>
+
+    <div class="stat-error-banner" id="statError">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span id="statErrorText"></span>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        </div>
+        <div class="stat-num" id="statVisits">0</div>
+        <div class="stat-label">Total Page Views</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+        </div>
+        <div class="stat-num" id="statToday">0</div>
+        <div class="stat-label">Visitors Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+        </div>
+        <div class="stat-num" id="statTopPage" style="font-size:19px;">—</div>
+        <div class="stat-label" id="statTopPageLabel">Most Viewed Page</div>
+      </div>
+    </div>
+
+    <div class="analytics-row">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="dayTrendTitle">Visits Over Time</h3>
+          <select class="range-select" id="rangeSelect">
+            <option value="7d">Last 7 days</option>
+            <option value="14d" selected>Last 14 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="year">This year (by month)</option>
+            <option value="all">All time (by month)</option>
+          </select>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartByDay" height="110"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Site Status</h3>
+        </div>
+        <div class="status-scroll-wrap">
+          <div class="status-list" id="statusList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Busiest Hours — Today</h3>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chartByHour" height="110"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLOATING GLASS NAV ===== -->
+<nav class="glass-nav" id="glassNav" style="display:none;">
+  <a href="admin-panel.html" class="glass-nav-item">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+    <span>Messages</span>
+  </a>
+  <a href="admin-panel-analytics.html" class="glass-nav-item active">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+    <span>Analytics</span>
+  </a>
+</nav>
+
+<script src="js/admin-analytics.js?v=158"></script>
+</body>
+</html>

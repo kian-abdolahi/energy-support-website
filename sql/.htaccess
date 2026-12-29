@@ -1,0 +1,4 @@
+# Prevent this folder's contents from being accessed directly
+# over the web once uploaded (the schema.sql file is only meant
+# to be imported once via phpMyAdmin, not browsed publicly).
+Require all denied
